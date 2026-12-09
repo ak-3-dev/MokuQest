@@ -34,7 +34,7 @@ class AiPlansController < ApplicationController
     @ai_plan = current_user.ai_plans.find(params[:id])
 
     today_day = (Date.current - @ai_plan.started_on).to_i + 1
-    total_days = @ai_plan.period.to_i
+    total_days = @ai_plan.period_days
 
     @period_ended = today_day > total_days
 
@@ -61,7 +61,7 @@ class AiPlansController < ApplicationController
   def status
     @ai_plan = current_user.ai_plans.find(params[:id])
 
-    total_tasks = @ai_plan.period.to_i * 3
+    total_tasks = @ai_plan.period_days * 3
     generated_tasks = @ai_plan.ai_tasks.count
 
     render json: {

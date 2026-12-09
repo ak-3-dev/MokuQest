@@ -26,8 +26,13 @@ class QuestsController < ApplicationController
 
     if @ai_plan.present?
       @completed_count = @ai_plan.completed_days_count
-      @total_count = @ai_plan.period.to_i
-      @progress = (@completed_count.to_f / @total_count * 100).round
+      @total_count = @ai_plan.period_days
+      @progress =
+        if @total_count.positive?
+          (@completed_count.to_f / @total_count * 100).round
+        else
+          0
+        end
     end
   end
 

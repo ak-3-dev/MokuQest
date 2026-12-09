@@ -8,6 +8,10 @@ class AiPlan < ApplicationRecord
   validates :period, presence: true
   validates :level, presence: true
 
+  def period_days
+    period == "今日" ? 1 : period.to_i
+  end
+
   def completed_days_count
     ai_tasks
       .group(:day)

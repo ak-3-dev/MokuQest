@@ -7,7 +7,7 @@ class GenerateAiQuestJob < ApplicationJob
     ai_plan = AiPlan.find(ai_plan_id)
     ai_plan.update!(generation_status: "processing")
 
-    period = ai_plan.period.to_i
+    period = ai_plan.period_days
     start_day = 1
 
     while start_day <= period
