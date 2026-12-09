@@ -37,7 +37,7 @@ class UsersController < ApplicationController
         !@ai_plan.ai_tasks.exists?(completed: false)
       @plan_progress =
         if @total_days.positive?
-          [(@today_day.to_f / @total_days * 100).round, 100].min
+          [ (@today_day.to_f / @total_days * 100).round, 100 ].min
         else
           0
         end
