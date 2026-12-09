@@ -14,7 +14,7 @@ class UsersController < ApplicationController
       @today_day =
         (Date.current - @ai_plan.started_on).to_i + 1
 
-      @total_days = @ai_plan.period.to_i
+      @total_days = @ai_plan.period_days
 
       @today_tasks =
         if @today_day.between?(1, @total_days)
@@ -36,8 +36,11 @@ class UsersController < ApplicationController
         @ai_plan.ai_tasks.count == expected_tasks &&
         !@ai_plan.ai_tasks.exists?(completed: false)
       @plan_progress =
-        [(@today_day.to_f / @total_days * 100).round, 100].min
-
+        if @total_days.positive?
+          [(@today_day.to_f / @total_days * 100).round, 100].min
+        else
+          0
+        end
       @completed_tasks = @today_tasks.where(completed: true).count
       @total_tasks = @today_tasks.count
 
